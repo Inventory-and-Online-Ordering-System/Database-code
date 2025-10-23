@@ -1,0 +1,493 @@
+{
+  "database": "fluxcommerce_db",
+  "server_version": "8.0.37",
+  "dump_date": "2025-09-27 18:51:27",
+  "tables": {
+    "customer_info": {
+      "structure": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "int",
+            "nullable": false,
+            "auto_increment": true,
+            "primary_key": true
+          },
+          {
+            "name": "user_id",
+            "type": "int",
+            "nullable": true,
+            "foreign_key": {
+              "references": "users.id",
+              "on_delete": "SET NULL",
+              "on_update": "CASCADE"
+            }
+          },
+          {
+            "name": "name",
+            "type": "varchar(100)",
+            "nullable": false
+          },
+          {
+            "name": "email",
+            "type": "varchar(150)",
+            "nullable": true
+          },
+          {
+            "name": "phone",
+            "type": "varchar(50)",
+            "nullable": true
+          },
+          {
+            "name": "address",
+            "type": "varchar(255)",
+            "nullable": true
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp",
+            "nullable": false,
+            "default": "CURRENT_TIMESTAMP"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp",
+            "nullable": false,
+            "default": "CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP"
+          }
+        ],
+        "indexes": [
+          {
+            "name": "idx_customerinfo_user",
+            "columns": ["user_id"]
+          },
+          {
+            "name": "idx_customerinfo_email",
+            "columns": ["email"]
+          }
+        ]
+      },
+      "data": []
+    },
+    "order_items": {
+      "structure": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "int",
+            "nullable": false,
+            "auto_increment": true,
+            "primary_key": true
+          },
+          {
+            "name": "order_id",
+            "type": "int",
+            "nullable": false,
+            "foreign_key": {
+              "references": "orders.id",
+              "on_delete": "CASCADE",
+              "on_update": "CASCADE"
+            }
+          },
+          {
+            "name": "product_id",
+            "type": "int",
+            "nullable": false,
+            "foreign_key": {
+              "references": "products.id",
+              "on_delete": "RESTRICT",
+              "on_update": "CASCADE"
+            }
+          },
+          {
+            "name": "quantity",
+            "type": "int",
+            "nullable": false
+          },
+          {
+            "name": "unit_price",
+            "type": "decimal(10,2)",
+            "nullable": false
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp",
+            "nullable": false,
+            "default": "CURRENT_TIMESTAMP"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp",
+            "nullable": false,
+            "default": "CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP"
+          }
+        ],
+        "indexes": [
+          {
+            "name": "idx_orderitems_order",
+            "columns": ["order_id"]
+          },
+          {
+            "name": "idx_orderitems_product",
+            "columns": ["product_id"]
+          }
+        ]
+      },
+      "data": []
+    },
+    "orders": {
+      "structure": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "int",
+            "nullable": false,
+            "auto_increment": true,
+            "primary_key": true
+          },
+          {
+            "name": "order_date",
+            "type": "datetime",
+            "nullable": false
+          },
+          {
+            "name": "status",
+            "type": "enum('Pending','Paid','Shipped','Canceled')",
+            "nullable": false,
+            "default": "Pending"
+          },
+          {
+            "name": "customer_id",
+            "type": "int",
+            "nullable": true,
+            "foreign_key": {
+              "references": "users.id",
+              "on_delete": "SET NULL",
+              "on_update": "CASCADE"
+            }
+          },
+          {
+            "name": "total_amount",
+            "type": "decimal(10,2)",
+            "nullable": false,
+            "default": "0.00"
+          },
+          {
+            "name": "payment_method",
+            "type": "varchar(50)",
+            "nullable": true
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp",
+            "nullable": false,
+            "default": "CURRENT_TIMESTAMP"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp",
+            "nullable": false,
+            "default": "CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP"
+          }
+        ],
+        "indexes": [
+          {
+            "name": "fk_orders_customer",
+            "columns": ["customer_id"]
+          },
+          {
+            "name": "idx_orders_status_date",
+            "columns": ["status", "order_date"]
+          }
+        ]
+      },
+      "data": []
+    },
+    "permissions": {
+      "structure": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "int",
+            "nullable": false,
+            "auto_increment": true,
+            "primary_key": true
+          },
+          {
+            "name": "role_id",
+            "type": "int",
+            "nullable": false,
+            "foreign_key": {
+              "references": "roles.id",
+              "on_delete": "RESTRICT",
+              "on_update": "CASCADE"
+            }
+          },
+          {
+            "name": "permission",
+            "type": "varchar(100)",
+            "nullable": false
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp",
+            "nullable": false,
+            "default": "CURRENT_TIMESTAMP"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp",
+            "nullable": false,
+            "default": "CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP"
+          }
+        ],
+        "indexes": [
+          {
+            "name": "uq_role_permission",
+            "columns": ["role_id", "permission"],
+            "unique": true
+          },
+          {
+            "name": "idx_permissions_role",
+            "columns": ["role_id"]
+          }
+        ]
+      },
+      "data": [
+        {
+          "id": 1,
+          "role_id": 1,
+          "permission": "products:read",
+          "created_at": "2025-09-27 22:36:39",
+          "updated_at": "2025-09-27 22:36:39"
+        },
+        {
+          "id": 2,
+          "role_id": 1,
+          "permission": "products:write",
+          "created_at": "2025-09-27 22:36:39",
+          "updated_at": "2025-09-27 22:36:39"
+        },
+        {
+          "id": 3,
+          "role_id": 1,
+          "permission": "orders:read",
+          "created_at": "2025-09-27 22:36:39",
+          "updated_at": "2025-09-27 22:36:39"
+        },
+        {
+          "id": 4,
+          "role_id": 1,
+          "permission": "orders:write",
+          "created_at": "2025-09-27 22:36:39",
+          "updated_at": "2025-09-27 22:36:39"
+        },
+        {
+          "id": 5,
+          "role_id": 2,
+          "permission": "products:read",
+          "created_at": "2025-09-27 22:36:39",
+          "updated_at": "2025-09-27 22:36:39"
+        },
+        {
+          "id": 6,
+          "role_id": 2,
+          "permission": "orders:read",
+          "created_at": "2025-09-27 22:36:39",
+          "updated_at": "2025-09-27 22:36:39"
+        }
+      ]
+    },
+    "products": {
+      "structure": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "int",
+            "nullable": false,
+            "auto_increment": true,
+            "primary_key": true
+          },
+          {
+            "name": "name",
+            "type": "varchar(255)",
+            "nullable": false
+          },
+          {
+            "name": "sku",
+            "type": "varchar(64)",
+            "nullable": false,
+            "unique": true
+          },
+          {
+            "name": "description",
+            "type": "text",
+            "nullable": true
+          },
+          {
+            "name": "category",
+            "type": "varchar(100)",
+            "nullable": true
+          },
+          {
+            "name": "unit_price",
+            "type": "decimal(10,2)",
+            "nullable": false,
+            "default": "0.00"
+          },
+          {
+            "name": "stock_quantity",
+            "type": "int",
+            "nullable": false,
+            "default": "0"
+          },
+          {
+            "name": "image_url",
+            "type": "varchar(255)",
+            "nullable": true
+          },
+          {
+            "name": "status",
+            "type": "varchar(20)",
+            "nullable": false,
+            "default": "Active"
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp",
+            "nullable": false,
+            "default": "CURRENT_TIMESTAMP"
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp",
+            "nullable": false,
+            "default": "CURRENT_TIMESTAMP"
+          }
+        ],
+        "indexes": [
+          {
+            "name": "uq_products_sku",
+            "columns": ["sku"],
+            "unique": true
+          },
+          {
+            "name": "idx_products_name",
+            "columns": ["name"]
+          },
+          {
+            "name": "idx_products_status",
+            "columns": ["status"]
+          }
+        ]
+      },
+      "data": []
+    },
+    "roles": {
+      "structure": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "int",
+            "nullable": false,
+            "auto_increment": true,
+            "primary_key": true
+          },
+          {
+            "name": "name",
+            "type": "varchar(50)",
+            "nullable": false,
+            "unique": true
+          }
+        ],
+        "indexes": [
+          {
+            "name": "uq_roles_name",
+            "columns": ["name"],
+            "unique": true
+          }
+        ]
+      },
+      "data": [
+        {
+          "id": 1,
+          "name": "admin"
+        },
+        {
+          "id": 3,
+          "name": "customer"
+        },
+        {
+          "id": 2,
+          "name": "staff"
+        }
+      ]
+    },
+    "users": {
+      "structure": {
+        "columns": [
+          {
+            "name": "id",
+            "type": "int",
+            "nullable": false,
+            "auto_increment": true,
+            "primary_key": true
+          },
+          {
+            "name": "username",
+            "type": "varchar(50)",
+            "nullable": false,
+            "unique": true
+          },
+          {
+            "name": "password_hash",
+            "type": "varchar(255)",
+            "nullable": false
+          },
+          {
+            "name": "full_name",
+            "type": "varchar(100)",
+            "nullable": true
+          },
+          {
+            "name": "avatar",
+            "type": "varchar(255)",
+            "nullable": true
+          },
+          {
+            "name": "role_id",
+            "type": "int",
+            "nullable": true,
+            "foreign_key": {
+              "references": "roles.id",
+              "on_delete": "SET NULL",
+              "on_update": "CASCADE"
+            }
+          },
+          {
+            "name": "created_at",
+            "type": "timestamp",
+            "nullable": true
+          },
+          {
+            "name": "updated_at",
+            "type": "timestamp",
+            "nullable": true
+          }
+        ],
+        "indexes": [
+          {
+            "name": "uq_users_username",
+            "columns": ["username"],
+            "unique": true
+          },
+          {
+            "name": "fk_users_role_idx",
+            "columns": ["role_id"]
+          }
+        ]
+      },
+      "data": []
+    }
+  }
+}
